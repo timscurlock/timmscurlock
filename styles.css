@@ -7,9 +7,19 @@
     --color-text: #FFFFFF;
     --color-dim: rgba(255, 255, 255, 0.55);
     --color-muted: rgba(255, 255, 255, 0.35);
+    --color-ghost: rgba(255, 255, 255, 0.05);
 
     --font-serif: 'Playfair Display', serif;
     --font-sans: 'Outfit', sans-serif;
+    --transition-atmo: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="paper"] {
+    --color-bg: #FDFDFD;
+    --color-text: #000000;
+    --color-dim: rgba(0, 0, 0, 0.65);
+    --color-muted: rgba(0, 0, 0, 0.35);
+    --color-ghost: rgba(0, 0, 0, 0.05);
 }
 
 /* ===================================
@@ -30,6 +40,7 @@ html {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
+    transition: background-color var(--transition-atmo), color var(--transition-atmo);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -42,11 +53,69 @@ html {
     width: 100%;
     height: 100vh;
     display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
     align-items: center;
-    justify-content: center;
+    padding: 3rem 4rem;
+}
+
+.theme-control {
+    display: flex;
+    align-items: center;
+}
+
+.switcher-bar {
+    display: flex;
+    background: var(--color-ghost);
+    padding: 3px;
+    border-radius: 14px;
+    position: relative;
+    border: 1px solid var(--color-ghost);
+}
+
+.switcher-highlight {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    background: var(--color-text);
+    border-radius: 11px;
+    transition: transform var(--transition-atmo);
+    z-index: 0;
+}
+
+[data-theme="paper"] .switcher-highlight {
+    transform: translateX(100%);
+    background: var(--color-text);
+}
+
+.switcher-btn {
+    position: relative;
+    z-index: 1;
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 0.4s;
+    width: 80px;
+}
+
+.switcher-btn.active {
+    color: var(--color-bg);
 }
 
 .main {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,6 +125,8 @@ html {
     text-align: center;
     max-width: 640px;
     padding: 2rem;
+    margin-top: -8rem;
+    /* Correct visual balance since header is now present */
 }
 
 /* ===================================

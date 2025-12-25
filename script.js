@@ -3,8 +3,30 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     initEntrance();
 });
+
+function initTheme() {
+    const html = document.documentElement;
+    const btns = document.querySelectorAll('.switcher-btn');
+    const savedTheme = localStorage.getItem('theme') || 'ink';
+
+    html.setAttribute('data-theme', savedTheme);
+
+    btns.forEach(btn => {
+        if (btn.dataset.mode === savedTheme) btn.classList.add('active');
+
+        btn.addEventListener('click', () => {
+            const mode = btn.dataset.mode;
+            html.setAttribute('data-theme', mode);
+            localStorage.setItem('theme', mode);
+
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+}
 
 function initEntrance() {
     const items = [
