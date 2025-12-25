@@ -1,0 +1,377 @@
+/* ===================================
+   Laminar Satin Aesthetic (15/10)
+   =================================== */
+
+:root {
+    /* Ink Theme: Deep, midnight-matte obsidian */
+    --color-bg: #030303;
+    --color-ui: #FFFFFF;
+    --color-ui-dim: #555555;
+    --color-ui-ghost: #080808;
+
+    /* Laminar Drifts (Desaturated & Viscous) */
+    --prism-1: rgba(100, 150, 255, 0.08);
+    /* Cyanite Drift */
+    --prism-2: rgba(180, 100, 255, 0.05);
+    /* Amethyst Drift */
+    --prism-3: rgba(0, 255, 180, 0.03);
+    /* Beryl Drift */
+    --prism-4: rgba(255, 255, 255, 0.02);
+    /* Ethereal Drift */
+    --prism-5: rgba(100, 100, 255, 0.04);
+    /* Depth Drift */
+    --prism-6: rgba(255, 100, 200, 0.02);
+    /* Roseate Drift */
+
+    --font-sans: 'Outfit', sans-serif;
+    --transition-atmo: 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="paper"] {
+    /* Paper Theme: Ivory editorial canvas */
+    --color-bg: #FDFDFD;
+    --color-ui: #000000;
+    --color-ui-dim: #BBBBBB;
+    --color-ui-ghost: #F5F5F5;
+
+    --prism-1: rgba(255, 150, 0, 0.04);
+    /* Amber Drift */
+    --prism-2: rgba(100, 140, 255, 0.02);
+    /* Slate Drift */
+    --prism-3: rgba(0, 0, 0, 0.015);
+    /* Ink Drift */
+    --prism-4: rgba(255, 255, 255, 0.5);
+    /* Reflective Drift */
+    --prism-5: rgba(255, 100, 0, 0.02);
+    /* Warmth Drift */
+    --prism-6: rgba(0, 100, 255, 0.01);
+    /* Cool Drift */
+}
+
+/* ===================================
+   Base & Texture
+   =================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    color: var(--color-ui);
+    font-family: var(--font-sans);
+    transition: background-color var(--transition-atmo), color var(--transition-atmo);
+    -webkit-font-smoothing: antialiased;
+}
+
+.visual-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.grain-overlay {
+    position: fixed;
+    inset: -200%;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+}
+
+/* ===================================
+   Laminar Satin Backdrop
+   =================================== */
+
+.aurora-container {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    filter: url(#laminar-flow) blur(12vw);
+    transition: filter var(--transition-atmo);
+}
+
+.aurora-backdrop {
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+}
+
+.prism {
+    position: absolute;
+    will-change: transform;
+    animation: laminarFloat 40s infinite linear;
+    transition: background var(--transition-atmo);
+}
+
+.p1 {
+    width: 140vw;
+    height: 140vw;
+    background: var(--prism-1);
+    top: -20%;
+    left: -20%;
+    border-radius: 45%;
+    animation-duration: 45s;
+}
+
+.p2 {
+    width: 120vw;
+    height: 120vw;
+    background: var(--prism-2);
+    bottom: -10%;
+    right: -10%;
+    border-radius: 48%;
+    animation-duration: 38s;
+    animation-direction: reverse;
+}
+
+.p3 {
+    width: 100vw;
+    height: 100vw;
+    background: var(--prism-3);
+    top: 10%;
+    right: 10%;
+    border-radius: 42%;
+    animation-duration: 52s;
+}
+
+.p4 {
+    width: 130vw;
+    height: 130vw;
+    background: var(--prism-4);
+    bottom: 10%;
+    left: 10%;
+    border-radius: 46%;
+    animation-duration: 41s;
+    opacity: 0.4;
+}
+
+.p5 {
+    width: 110vw;
+    height: 110vw;
+    background: var(--prism-5);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    animation-duration: 48s;
+    animation-direction: reverse;
+}
+
+.p6 {
+    width: 90vw;
+    height: 90vw;
+    background: var(--prism-6);
+    top: -30%;
+    right: -30%;
+    border-radius: 44%;
+    animation-duration: 35s;
+}
+
+@keyframes laminarFloat {
+    0% {
+        transform: rotate(0deg) scale(1) translate(0, 0);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1) translate(5%, 2%);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1) translate(0, 0);
+    }
+}
+
+.light-leak {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.03), transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+[data-theme="paper"] .light-leak {
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 0, 0, 0.01), transparent 60%);
+}
+
+
+[data-theme="paper"] .topo-wash {
+    mix-blend-mode: multiply;
+}
+
+@keyframes topoMove {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 200% 200%;
+    }
+}
+
+/* ===================================
+   Centered Editorial Stack
+   =================================== */
+
+.canvas {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 3rem;
+    z-index: 10;
+}
+
+/* Header - Perfectly Centered Toggle */
+.header {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-switch {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-switch:hover {
+    transform: scale(1.15);
+}
+
+.switch-ui {
+    width: 32px;
+    height: 14px;
+    background: var(--color-ui-ghost);
+    border: 1px solid var(--color-ui-dim);
+    border-radius: 7px;
+    position: relative;
+    transition: all 0.4s;
+}
+
+.switch-knob {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--color-ui);
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s;
+    box-shadow: 0 0 10px var(--topo-glow);
+}
+
+[data-theme="paper"] .switch-knob {
+    transform: translateX(18px);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.centered-stack {
+    text-align: center;
+    max-width: 460px;
+}
+
+.narrative-section {
+    padding: 3rem;
+    border-radius: 2rem;
+    background: rgba(var(--color-bg), 0.1);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="paper"] .narrative-section {
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.1);
+}
+
+.narrative-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--color-ui);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    margin-bottom: 4rem;
+}
+
+
+.welli-link {
+    color: var(--color-ui);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-ui-dim);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.welli-link:hover {
+    border-color: var(--color-ui);
+    background: rgba(var(--color-ui), 0.05);
+}
+
+/* Icons */
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+}
+
+.social-item {
+    color: var(--color-ui-dim);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.social-item:hover {
+    color: var(--color-ui);
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 5px var(--topo-glow));
+}
+
+.social-item svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .canvas {
+        padding: 2rem;
+    }
+
+    .narrative-text {
+        font-size: 1.05rem;
+    }
+
+    .social-links {
+        gap: 2.5rem;
+    }
+}

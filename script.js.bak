@@ -1,0 +1,104 @@
+/**
+ * Timm's Personal Website - Liquid Topography Pivot (15/10)
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initLaminarDynamics();
+    initMasterpieceEntrance();
+});
+
+
+function initTheme() {
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'ink';
+    html.setAttribute('data-theme', savedTheme);
+
+    toggle.addEventListener('click', () => {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'ink' ? 'paper' : 'ink';
+
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+
+        // Refresh icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+}
+
+/**
+ * Topographic Modulation
+ */
+/**
+ * Laminar Dynamics: Viscous movement & interactive light-leaks
+ */
+function initLaminarDynamics() {
+    const html = document.documentElement;
+    const prisms = document.querySelectorAll('.prism');
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+        // Light leak coordination
+        const xPct = (e.clientX / window.innerWidth) * 100;
+        const yPct = (e.clientY / window.innerHeight) * 100;
+        html.style.setProperty('--mouse-x', `${xPct}%`);
+        html.style.setProperty('--mouse-y', `${yPct}%`);
+
+        // Parallax target
+        targetX = (e.clientX - window.innerWidth / 2) / 50;
+        targetY = (e.clientY - window.innerHeight / 2) / 50;
+    });
+
+    function updatePhysics() {
+        currentX += (targetX - currentX) * 0.04;
+        currentY += (targetY - currentY) * 0.04;
+
+        prisms.forEach((prism, i) => {
+            const factor = (i + 1) * 0.15;
+            prism.style.transform = `translate3d(${currentX * factor}px, ${currentY * factor}px, 0)`;
+        });
+
+        requestAnimationFrame(updatePhysics);
+    }
+    updatePhysics();
+}
+
+/**
+ * Editorial reveal sequence
+ */
+function initMasterpieceEntrance() {
+    const items = [
+        { sel: '.header', d: 300 },
+        { sel: '.narrative-text', d: 600 },
+        { sel: '.social-links', d: 900 }
+    ];
+
+    items.forEach(item => {
+        const el = document.querySelector(item.sel);
+        if (el) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(12px)';
+            el.style.transition = 'all 2.2s cubic-bezier(0.16, 1, 0.3, 1)';
+        }
+    });
+
+    window.onload = () => {
+        items.forEach(item => {
+            setTimeout(() => {
+                const el = document.querySelector(item.sel);
+                if (el) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            }, item.d);
+        });
+    };
+}
